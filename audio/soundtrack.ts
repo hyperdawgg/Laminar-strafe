@@ -316,4 +316,4 @@ class SoundtrackEngine {
     }
   }
 }
-
+export const soundtrackEngine = new SoundtrackEngine();
