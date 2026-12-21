@@ -52,7 +52,7 @@ function tone(opts: {
   try {
     const t0 = io.ctx.currentTime + (opts.delay ?? 0);
     const osc = io.ctx.createOscillator();
-    const g = io.createGain();
+    const g = io.ctx.createGain();
     osc.type = opts.type ?? 'square';
     osc.frequency.setValueAtTime(opts.freq, t0);
     if (opts.endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(1, opts.endFreq), t0 + opts.dur);
@@ -142,5 +142,5 @@ export function usePageVisibility(): boolean {
 
   return visible;
 }
-export * from '../components/MenuOverlay';
 
+export * from './components/MenuOverlay';
