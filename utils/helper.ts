@@ -1,3 +1,5 @@
+import React from 'react';
+
 // Minimal Web Audio SFX + procedural music engine (silent until first user gesture).
 function getAudioCtx(): AudioContext | null {
   try {
@@ -50,7 +52,7 @@ function tone(opts: {
   try {
     const t0 = io.ctx.currentTime + (opts.delay ?? 0);
     const osc = io.ctx.createOscillator();
-    const g = io.ctx.createGain();
+    const g = io.createGain();
     osc.type = opts.type ?? 'square';
     osc.frequency.setValueAtTime(opts.freq, t0);
     if (opts.endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(1, opts.endFreq), t0 + opts.dur);
@@ -94,7 +96,7 @@ export const gameAudio = {
     tone({freq: 130, dur: 0.22, type: 'sawtooth', gain: 0.12});
   },
   playVictoryFanfare(): void {
-    const notes = [523, 659, 784, 1047];
+    const notes = new Array(523, 659, 784, 1047);
     notes.forEach((f, i) =>
       tone({freq: f, dur: 0.18, type: 'triangle', gain: 0.11, delay: i * 0.11}),
     );
@@ -123,4 +125,20 @@ export interface MusicTrack {
   title: string;
   bpm: number;
   artist?: string;
+}
+
+export function usePageVisibility(): boolean {
+  const stateTuple = React.useState(
+    typeof document !== 'undefined' ? !document.hidden : true,
+  );
+  const visible = stateTuple.at(0) ?? true;
+  const setVisible = stateTuple.at(1)!;
+
+  React.useEffect(() => {
+    const onChange = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onChange);
+    return () => document.removeEventListener('visibilitychange', onChange);
+  }, []);
+
+  return visible;
 }
