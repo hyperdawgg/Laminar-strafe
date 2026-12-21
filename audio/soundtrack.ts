@@ -34,9 +34,10 @@ export interface SoundtrackTrack {
   wave: OscillatorType;
 }
 
-const SCALE_MINOR =;
-const SCALE_DORIAN =;
-const SCALE_PENTA =;
+const SCALE_MINOR = new Array(0, 2, 3, 5, 7, 8, 10);
+const SCALE_DORIAN = new Array(0, 2, 3, 5, 7, 9, 10);
+const SCALE_PENTA = new Array(0, 3, 5, 7, 10);
+
 
 
 function makeTrack(
