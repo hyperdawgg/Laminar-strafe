@@ -142,4 +142,5 @@ export function usePageVisibility(): boolean {
 
   return visible;
 }
-export * from './comps/MenuOverlay';
+export * from '../components/MenuOverlay';
+
